@@ -1,0 +1,12 @@
+# Hosts the MCP server on Render. The address for Claude is https://<service>.onrender.com/mcp
+services:
+  - type: web
+    name: game-design-forge-mcp
+    runtime: python
+    plan: free
+    buildCommand: pip install .
+    startCommand: game-design-forge-mcp --http --host 0.0.0.0
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.5

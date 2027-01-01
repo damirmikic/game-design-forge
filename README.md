@@ -28,6 +28,8 @@ python3 game-design-forge/tools/install.py jam-48h path/to/your-game
 
 The scripts need Python 3.9 or newer and no other packages.
 
+**In the Claude apps or another MCP client**, use the [MCP server](docs/mcp.md). It offers the same calculators and skills as tools.
+
 ## Commands
 
 These come with the plugin install.

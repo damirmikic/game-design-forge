@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "game-design-forge-mcp"
+dynamic = ["version"]
+description = "MCP server with game design calculators, design guides and a decision log"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = ["mcp>=2.4,<3", "uvicorn"]
+
+[project.scripts]
+game-design-forge-mcp = "game_design_forge_mcp.server:main"
+
+[project.urls]
+Homepage = "https://github.com/damirmikic/game-design-forge"
+
+[tool.hatch.version]
+path = ".claude-plugin/plugin.json"
+pattern = '"version": "(?P<version>[^"]+)"'
+
+[tool.hatch.build.targets.wheel]
+packages = ["game_design_forge_mcp"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"skills" = "game_design_forge_mcp/data/skills"
+"commands" = "game_design_forge_mcp/data/commands"
+"agents" = "game_design_forge_mcp/data/agents"
+".claude-plugin/plugin.json" = "game_design_forge_mcp/data/.claude-plugin/plugin.json"
