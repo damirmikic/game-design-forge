@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.1 - 2027-01-02
+
+### Fixed
+
+- The hosted MCP server now also answers at its bare address and at `/mcp/`, not only at `/mcp`.
+
 ## 1.1.0 - 2027-01-02
 
 ### Added

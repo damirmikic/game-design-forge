@@ -1,7 +1,7 @@
 {
   "name": "game-design-forge",
   "description": "27 connected game design skills with real calculators for balance, economy, dice and playtests, plus design memory that lasts between sessions. Digital, tabletop and hybrid.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "author": { "name": "damirmikic", "url": "https://github.com/damirmikic" },
   "homepage": "https://github.com/damirmikic/game-design-forge",
   "repository": "https://github.com/damirmikic/game-design-forge",
