@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0 - 2027-01-02
+
+### Added
+
+- An MCP server, so the calculators and skills also work in the Claude apps and other MCP clients. See [docs/mcp.md](docs/mcp.md).
+
 ## 1.0.0 - 2027-01-01
 
 First release, based on [Claude Game Design Suite](https://github.com/baxatron-git/claude-game-design-suite) (commit `5dd265a`) by baxatron-git, MIT.

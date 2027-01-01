@@ -22,6 +22,15 @@ python3 -m unittest discover tests
 3. Add it to the kits that need it.
 4. Run `tools/build.py`. It reports anything missing.
 
+## MCP server
+
+`game_design_forge_mcp/server.py` runs the same scripts and serves the same skill files, so most changes need nothing there. If you add a script, give it a tool and add it to `REPLACES`. Test with:
+
+```bash
+pip install -e .
+python3 -m unittest discover mcp_tests
+```
+
 ## House rules
 
 - Descriptions start with "Use when", name the situations people actually describe, and stay under 300 characters.
