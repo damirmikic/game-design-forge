@@ -1,0 +1,14 @@
+{
+  "name": "game-design-forge",
+  "owner": { "name": "damirmikic", "url": "https://github.com/damirmikic" },
+  "metadata": { "description": "Game design skills and tools for Claude Code" },
+  "plugins": [
+    {
+      "name": "game-design-forge",
+      "source": "./",
+      "description": "27 connected game design skills with calculators and design memory",
+      "license": "MIT",
+      "category": "design"
+    }
+  ]
+}

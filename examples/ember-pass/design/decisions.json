@@ -1,0 +1,78 @@
+{
+  "decisions": [
+    {
+      "id": "DEC-001",
+      "date": "2027-01-01",
+      "param": "warden_damage",
+      "to": "1d8+3",
+      "why": "first estimate"
+    },
+    {
+      "id": "DEC-002",
+      "date": "2027-01-01",
+      "param": "lampmage_hp",
+      "to": 24,
+      "why": "first estimate"
+    },
+    {
+      "id": "DEC-003",
+      "date": "2027-01-01",
+      "param": "scout_damage",
+      "to": "1d6+1",
+      "why": "first estimate"
+    },
+    {
+      "id": "DEC-004",
+      "date": "2027-01-01",
+      "param": "warden_hp",
+      "to": 40,
+      "why": "first estimate"
+    },
+    {
+      "id": "DEC-005",
+      "date": "2027-01-01",
+      "param": "warden_hp",
+      "from": 40,
+      "to": 38,
+      "why": "Warden won 70% against Lampmage and 97% against Scout",
+      "source": "simulation, units-v1"
+    },
+    {
+      "id": "DEC-006",
+      "date": "2027-01-01",
+      "param": "warden_damage",
+      "from": "1d8+3",
+      "to": "1d8+2",
+      "why": "Warden was 100% of an optimal field",
+      "source": "simulation, units-v1"
+    },
+    {
+      "id": "DEC-007",
+      "date": "2027-01-01",
+      "param": "lampmage_hp",
+      "from": 24,
+      "to": 29,
+      "why": "lets the armor-piercing counter reach Warden before dying",
+      "source": "simulation, units-v1"
+    },
+    {
+      "id": "DEC-008",
+      "date": "2027-01-01",
+      "param": "scout_damage",
+      "from": "1d6+1",
+      "to": "1d6+2",
+      "why": "small hits were almost fully absorbed by armor",
+      "source": "simulation, units-v1"
+    },
+    {
+      "id": "DEC-009",
+      "date": "2027-01-01",
+      "title": "Random lantern upgrades for real money",
+      "status": "rejected",
+      "why": "premium game; breaks pillar 1, light would no longer be the scarce thing",
+      "tags": [
+        "monetization"
+      ]
+    }
+  ]
+}

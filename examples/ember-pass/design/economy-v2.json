@@ -1,0 +1,4 @@
+{"start": 30,
+ "sources": [{"name": "run rewards", "amount": 40, "growth": 0.03}],
+ "upkeep": [{"name": "lamp oil", "amount": 10}],
+ "items": [{"name": "second lantern", "cost": 90}, {"name": "new keeper", "cost": 180}, {"name": "storm cloak", "cost": 260}, {"name": "waystation", "cost": 300}, {"name": "great lantern", "cost": 420}]}

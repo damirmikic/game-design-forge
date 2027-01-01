@@ -1,0 +1,5 @@
+{"units": {
+  "Warden": {"hp": 38, "hit": 0.75, "damage": "1d8+2", "armor": 2},
+  "Lampmage": {"hp": 29, "hit": 0.85, "damage": "2d6+2", "pierce": true},
+  "Scout": {"hp": 26, "hit": 0.80, "damage": "1d6+2", "attacks": 2, "speed": 1}
+}}

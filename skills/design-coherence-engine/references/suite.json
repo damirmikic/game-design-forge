@@ -1,0 +1,926 @@
+{
+ "tiers": [
+  "Meta",
+  "Foundation",
+  "Identity",
+  "Intent",
+  "Structure",
+  "Calibration",
+  "Substance",
+  "Proof",
+  "Delivery"
+ ],
+ "skills": {
+  "design-coherence-engine": {
+   "title": "Design Coherence Engine",
+   "tier": 0,
+   "artifact": "design/coherence.md",
+   "purpose": "Finds what a change affects and keeps the design aligned"
+  },
+  "game-vision-architect": {
+   "title": "Game Vision Architect",
+   "tier": 1,
+   "artifact": "design/vision.md",
+   "purpose": "Core fantasy, personas, hook, vision statement"
+  },
+  "design-pillars-architect": {
+   "title": "Design Pillars Architect",
+   "tier": 2,
+   "artifact": "design/pillars.md",
+   "purpose": "3-5 ranked pillars that constrain every decision"
+  },
+  "aesthetic-direction-framework": {
+   "title": "Aesthetic Direction Framework",
+   "tier": 2,
+   "artifact": "design/aesthetic.md",
+   "purpose": "Visual, audio and tactile identity"
+  },
+  "player-experience-modeler": {
+   "title": "Player Experience Modeler",
+   "tier": 3,
+   "artifact": "design/experience.md",
+   "purpose": "Emotional arcs, motivation, flow targets"
+  },
+  "high-concept-pitch-writer": {
+   "title": "High Concept and Pitch Writer",
+   "tier": 3,
+   "artifact": "design/pitch.md",
+   "purpose": "Hook, elevator pitch, concept summary"
+  },
+  "game-market-analyst": {
+   "title": "Game Market Analyst",
+   "tier": 3,
+   "artifact": "design/market.md",
+   "purpose": "Competitors, gaps, audience, pricing"
+  },
+  "core-loop-designer": {
+   "title": "Core Loop Designer",
+   "tier": 4,
+   "artifact": "design/core-loop.md",
+   "purpose": "Action cycle, nested loops, attrition risks"
+  },
+  "rules-formalizer": {
+   "title": "Rules Formalizer",
+   "tier": 4,
+   "artifact": "design/rules.md",
+   "purpose": "Precise rules, edge cases, glossary, exact dice odds"
+  },
+  "systems-interaction-mapper": {
+   "title": "Systems Interaction Mapper",
+   "tier": 4,
+   "artifact": "design/systems.md",
+   "purpose": "Feedback loops, emergence, exploits"
+  },
+  "economy-progression-designer": {
+   "title": "Economy and Progression Designer",
+   "tier": 4,
+   "artifact": "design/economy.md",
+   "purpose": "Resource flows, curves, drop rates, simulation"
+  },
+  "multiplayer-social-designer": {
+   "title": "Multiplayer and Social Designer",
+   "tier": 4,
+   "artifact": "design/multiplayer.md",
+   "purpose": "Player counts, downtime, matchmaking, abuse"
+  },
+  "game-balance-analyst": {
+   "title": "Game Balance Analyst",
+   "tier": 5,
+   "artifact": "design/balance.md",
+   "purpose": "Duel simulation, matchup equilibrium, balance levers"
+  },
+  "game-feel-tuner": {
+   "title": "Game Feel Tuner",
+   "tier": 5,
+   "artifact": "design/game-feel.md",
+   "purpose": "Tunable responsiveness, weight and impact values"
+  },
+  "narrative-systems-designer": {
+   "title": "Narrative Systems Designer",
+   "tier": 6,
+   "artifact": "design/narrative.md",
+   "purpose": "Story delivery, quests, agency"
+  },
+  "level-encounter-planner": {
+   "title": "Level and Encounter Planner",
+   "tier": 6,
+   "artifact": "design/levels.md",
+   "purpose": "Pacing, encounters, difficulty ramps"
+  },
+  "world-logic-checker": {
+   "title": "World Logic Checker",
+   "tier": 6,
+   "artifact": "design/world.md",
+   "purpose": "World rules and contradiction checks"
+  },
+  "prototype-scope-definer": {
+   "title": "Prototype Scope Definer",
+   "tier": 7,
+   "artifact": "design/prototype.md",
+   "purpose": "Hypothesis, build-or-fake, kill criteria"
+  },
+  "playtest-protocol-designer": {
+   "title": "Playtest Protocol Designer",
+   "tier": 7,
+   "artifact": "design/playtests.md",
+   "purpose": "Test plans, questions, sample-size checks"
+  },
+  "design-iteration-tracker": {
+   "title": "Design Iteration Tracker",
+   "tier": 7,
+   "artifact": "design/decisions.json",
+   "purpose": "Decision log that warns about circular changes"
+  },
+  "ui-ux-systems-designer": {
+   "title": "UI/UX Systems Designer",
+   "tier": 7,
+   "artifact": "design/ui-ux.md",
+   "purpose": "Information hierarchy, input, onboarding, accessibility"
+  },
+  "telemetry-designer": {
+   "title": "Telemetry Designer",
+   "tier": 7,
+   "artifact": "design/telemetry.md",
+   "purpose": "Events and metrics tied to real decisions"
+  },
+  "player-wellbeing-auditor": {
+   "title": "Player Wellbeing Auditor",
+   "tier": 7,
+   "artifact": "design/wellbeing.md",
+   "purpose": "Dark patterns, spending, safety, accessibility"
+  },
+  "gdd-author": {
+   "title": "GDD Author",
+   "tier": 8,
+   "artifact": "design/gdd.md",
+   "purpose": "Living design document"
+  },
+  "scope-feature-prioritizer": {
+   "title": "Scope and Feature Prioritizer",
+   "tier": 8,
+   "artifact": "design/scope.md",
+   "purpose": "MoSCoW, minimum viable game, cut list"
+  },
+  "technical-design-bridge": {
+   "title": "Technical Design Bridge",
+   "tier": 8,
+   "artifact": "design/tech.md",
+   "purpose": "Implementation needs without prescribing solutions"
+  },
+  "live-ops-planner": {
+   "title": "Live Ops Planner",
+   "tier": 8,
+   "artifact": "design/live-ops.md",
+   "purpose": "Seasons, content burn, rollback and shutdown plans"
+  }
+ },
+ "edges": [
+  {
+   "from": "game-vision-architect",
+   "to": "design-pillars-architect",
+   "why": "Pillars are derived from what the vision demands"
+  },
+  {
+   "from": "game-vision-architect",
+   "to": "aesthetic-direction-framework",
+   "why": "Sensory identity serves the core fantasy"
+  },
+  {
+   "from": "game-vision-architect",
+   "to": "player-experience-modeler",
+   "why": "Emotional targets come from the personas"
+  },
+  {
+   "from": "game-vision-architect",
+   "to": "high-concept-pitch-writer",
+   "why": "The pitch communicates the vision"
+  },
+  {
+   "from": "game-vision-architect",
+   "to": "game-market-analyst",
+   "why": "The comp set starts from the fantasy and personas"
+  },
+  {
+   "from": "game-vision-architect",
+   "to": "world-logic-checker",
+   "why": "The world must make the fantasy possible"
+  },
+  {
+   "from": "design-pillars-architect",
+   "to": "aesthetic-direction-framework",
+   "why": "Pillars and aesthetic shape each other"
+  },
+  {
+   "from": "design-pillars-architect",
+   "to": "player-experience-modeler",
+   "why": "Pillars carry emotional promises"
+  },
+  {
+   "from": "design-pillars-architect",
+   "to": "high-concept-pitch-writer",
+   "why": "Differentiators come from pillars"
+  },
+  {
+   "from": "design-pillars-architect",
+   "to": "game-market-analyst",
+   "why": "Pillars narrow which competitors matter"
+  },
+  {
+   "from": "design-pillars-architect",
+   "to": "core-loop-designer",
+   "why": "Every loop phase must serve a pillar"
+  },
+  {
+   "from": "design-pillars-architect",
+   "to": "economy-progression-designer",
+   "why": "Rewards must reinforce pillars"
+  },
+  {
+   "from": "design-pillars-architect",
+   "to": "narrative-systems-designer",
+   "why": "Delivery method must fit the pillars"
+  },
+  {
+   "from": "design-pillars-architect",
+   "to": "level-encounter-planner",
+   "why": "Each encounter serves a pillar"
+  },
+  {
+   "from": "design-pillars-architect",
+   "to": "prototype-scope-definer",
+   "why": "The riskiest pillar is tested first"
+  },
+  {
+   "from": "design-pillars-architect",
+   "to": "scope-feature-prioritizer",
+   "why": "Pillars are the main cut filter"
+  },
+  {
+   "from": "aesthetic-direction-framework",
+   "to": "design-pillars-architect",
+   "why": "An aesthetic discovery can redefine a pillar"
+  },
+  {
+   "from": "aesthetic-direction-framework",
+   "to": "player-experience-modeler",
+   "why": "Aesthetic delivers the emotional arc"
+  },
+  {
+   "from": "aesthetic-direction-framework",
+   "to": "high-concept-pitch-writer",
+   "why": "The pitch must convey the sensory identity"
+  },
+  {
+   "from": "aesthetic-direction-framework",
+   "to": "game-market-analyst",
+   "why": "Look and sound affect positioning"
+  },
+  {
+   "from": "aesthetic-direction-framework",
+   "to": "core-loop-designer",
+   "why": "Feel targets shape how the loop plays"
+  },
+  {
+   "from": "aesthetic-direction-framework",
+   "to": "game-feel-tuner",
+   "why": "Feel targets become concrete values"
+  },
+  {
+   "from": "aesthetic-direction-framework",
+   "to": "narrative-systems-designer",
+   "why": "The sensory layer carries story"
+  },
+  {
+   "from": "aesthetic-direction-framework",
+   "to": "level-encounter-planner",
+   "why": "Visual and audio pacing per encounter"
+  },
+  {
+   "from": "aesthetic-direction-framework",
+   "to": "world-logic-checker",
+   "why": "World logic must support the intended tone"
+  },
+  {
+   "from": "aesthetic-direction-framework",
+   "to": "prototype-scope-definer",
+   "why": "Sets how much fidelity the test needs"
+  },
+  {
+   "from": "aesthetic-direction-framework",
+   "to": "ui-ux-systems-designer",
+   "why": "The interface must fit the identity"
+  },
+  {
+   "from": "aesthetic-direction-framework",
+   "to": "technical-design-bridge",
+   "why": "Art and audio choices have technical cost"
+  },
+  {
+   "from": "player-experience-modeler",
+   "to": "core-loop-designer",
+   "why": "The loop must deliver the modeled experience"
+  },
+  {
+   "from": "player-experience-modeler",
+   "to": "economy-progression-designer",
+   "why": "Reward timing serves engagement drivers"
+  },
+  {
+   "from": "player-experience-modeler",
+   "to": "multiplayer-social-designer",
+   "why": "Motivation profile sets the social model"
+  },
+  {
+   "from": "player-experience-modeler",
+   "to": "narrative-systems-designer",
+   "why": "Story beats follow the emotional arc"
+  },
+  {
+   "from": "player-experience-modeler",
+   "to": "level-encounter-planner",
+   "why": "Pacing curves implement the emotional arc"
+  },
+  {
+   "from": "player-experience-modeler",
+   "to": "prototype-scope-definer",
+   "why": "Names the feeling the prototype must prove"
+  },
+  {
+   "from": "player-experience-modeler",
+   "to": "playtest-protocol-designer",
+   "why": "Tests check whether intended emotions land"
+  },
+  {
+   "from": "player-experience-modeler",
+   "to": "ui-ux-systems-designer",
+   "why": "Clarity and load targets depend on the audience"
+  },
+  {
+   "from": "high-concept-pitch-writer",
+   "to": "game-vision-architect",
+   "why": "If the pitch cannot be written, the vision needs work"
+  },
+  {
+   "from": "high-concept-pitch-writer",
+   "to": "gdd-author",
+   "why": "The pitch opens the GDD"
+  },
+  {
+   "from": "game-market-analyst",
+   "to": "game-vision-architect",
+   "why": "Market reality can challenge the positioning"
+  },
+  {
+   "from": "game-market-analyst",
+   "to": "player-experience-modeler",
+   "why": "Audience expectations shape targets"
+  },
+  {
+   "from": "game-market-analyst",
+   "to": "high-concept-pitch-writer",
+   "why": "Evidence strengthens the pitch"
+  },
+  {
+   "from": "game-market-analyst",
+   "to": "economy-progression-designer",
+   "why": "The business model shapes the economy"
+  },
+  {
+   "from": "game-market-analyst",
+   "to": "live-ops-planner",
+   "why": "Revenue model decides whether live ops makes sense"
+  },
+  {
+   "from": "game-market-analyst",
+   "to": "scope-feature-prioritizer",
+   "why": "Viability informs what is worth building"
+  },
+  {
+   "from": "game-market-analyst",
+   "to": "gdd-author",
+   "why": "Positioning is a GDD section"
+  },
+  {
+   "from": "core-loop-designer",
+   "to": "rules-formalizer",
+   "why": "The loop is formalized into rules"
+  },
+  {
+   "from": "core-loop-designer",
+   "to": "systems-interaction-mapper",
+   "why": "Systems must support the loop"
+  },
+  {
+   "from": "core-loop-designer",
+   "to": "economy-progression-designer",
+   "why": "The economy powers the reward phase"
+  },
+  {
+   "from": "core-loop-designer",
+   "to": "multiplayer-social-designer",
+   "why": "Turn and session shape set downtime and group size"
+  },
+  {
+   "from": "core-loop-designer",
+   "to": "game-balance-analyst",
+   "why": "Balance targets follow the loop's decisions"
+  },
+  {
+   "from": "core-loop-designer",
+   "to": "game-feel-tuner",
+   "why": "The micro loop is where feel lives"
+  },
+  {
+   "from": "core-loop-designer",
+   "to": "level-encounter-planner",
+   "why": "Encounters are instances of the loop"
+  },
+  {
+   "from": "core-loop-designer",
+   "to": "prototype-scope-definer",
+   "why": "The prototype must express the loop"
+  },
+  {
+   "from": "core-loop-designer",
+   "to": "ui-ux-systems-designer",
+   "why": "The interface surfaces the loop"
+  },
+  {
+   "from": "rules-formalizer",
+   "to": "systems-interaction-mapper",
+   "why": "Rules define how systems touch"
+  },
+  {
+   "from": "rules-formalizer",
+   "to": "game-balance-analyst",
+   "why": "Every number in a rule needs balancing"
+  },
+  {
+   "from": "rules-formalizer",
+   "to": "world-logic-checker",
+   "why": "Mechanics must not contradict the fiction"
+  },
+  {
+   "from": "rules-formalizer",
+   "to": "playtest-protocol-designer",
+   "why": "Rules are what is being tested"
+  },
+  {
+   "from": "rules-formalizer",
+   "to": "ui-ux-systems-designer",
+   "why": "The interface must communicate the rules"
+  },
+  {
+   "from": "rules-formalizer",
+   "to": "technical-design-bridge",
+   "why": "Rules become implementation specs"
+  },
+  {
+   "from": "systems-interaction-mapper",
+   "to": "rules-formalizer",
+   "why": "Interactions must be written as rules"
+  },
+  {
+   "from": "systems-interaction-mapper",
+   "to": "game-balance-analyst",
+   "why": "Feedback loops define balance risks"
+  },
+  {
+   "from": "systems-interaction-mapper",
+   "to": "playtest-protocol-designer",
+   "why": "Predicted exploits need adversarial testing"
+  },
+  {
+   "from": "systems-interaction-mapper",
+   "to": "technical-design-bridge",
+   "why": "Coupling drives architecture needs"
+  },
+  {
+   "from": "economy-progression-designer",
+   "to": "systems-interaction-mapper",
+   "why": "The economy touches most systems"
+  },
+  {
+   "from": "economy-progression-designer",
+   "to": "game-balance-analyst",
+   "why": "Costs and curves are balance parameters"
+  },
+  {
+   "from": "economy-progression-designer",
+   "to": "level-encounter-planner",
+   "why": "Resource pacing per encounter"
+  },
+  {
+   "from": "economy-progression-designer",
+   "to": "player-wellbeing-auditor",
+   "why": "Spending and reward schedules need an ethics check"
+  },
+  {
+   "from": "economy-progression-designer",
+   "to": "live-ops-planner",
+   "why": "Seasons add sources and sinks"
+  },
+  {
+   "from": "economy-progression-designer",
+   "to": "technical-design-bridge",
+   "why": "The economy needs data infrastructure"
+  },
+  {
+   "from": "multiplayer-social-designer",
+   "to": "rules-formalizer",
+   "why": "Turn order, trading and elimination become rules"
+  },
+  {
+   "from": "multiplayer-social-designer",
+   "to": "game-balance-analyst",
+   "why": "Player count and teams change balance"
+  },
+  {
+   "from": "multiplayer-social-designer",
+   "to": "player-wellbeing-auditor",
+   "why": "Contact between players creates abuse risks"
+  },
+  {
+   "from": "multiplayer-social-designer",
+   "to": "technical-design-bridge",
+   "why": "Networking and matchmaking requirements"
+  },
+  {
+   "from": "game-balance-analyst",
+   "to": "rules-formalizer",
+   "why": "Balance changes become rule changes"
+  },
+  {
+   "from": "game-balance-analyst",
+   "to": "economy-progression-designer",
+   "why": "Power changes alter what costs are worth"
+  },
+  {
+   "from": "game-balance-analyst",
+   "to": "level-encounter-planner",
+   "why": "Encounter difficulty depends on balance"
+  },
+  {
+   "from": "game-balance-analyst",
+   "to": "playtest-protocol-designer",
+   "why": "Simulated results need human testing"
+  },
+  {
+   "from": "game-feel-tuner",
+   "to": "prototype-scope-definer",
+   "why": "Feel claims need an interactive build"
+  },
+  {
+   "from": "game-feel-tuner",
+   "to": "ui-ux-systems-designer",
+   "why": "Impact feedback and UI feedback share channels"
+  },
+  {
+   "from": "game-feel-tuner",
+   "to": "technical-design-bridge",
+   "why": "Latency and frame budgets"
+  },
+  {
+   "from": "narrative-systems-designer",
+   "to": "level-encounter-planner",
+   "why": "Story beats map to encounters"
+  },
+  {
+   "from": "narrative-systems-designer",
+   "to": "world-logic-checker",
+   "why": "Story must be lore-consistent"
+  },
+  {
+   "from": "level-encounter-planner",
+   "to": "prototype-scope-definer",
+   "why": "Decides which encounter to build first"
+  },
+  {
+   "from": "level-encounter-planner",
+   "to": "playtest-protocol-designer",
+   "why": "Levels are tested for pacing and difficulty"
+  },
+  {
+   "from": "world-logic-checker",
+   "to": "narrative-systems-designer",
+   "why": "Lore constrains the story"
+  },
+  {
+   "from": "prototype-scope-definer",
+   "to": "playtest-protocol-designer",
+   "why": "The prototype is what gets tested"
+  },
+  {
+   "from": "prototype-scope-definer",
+   "to": "scope-feature-prioritizer",
+   "why": "Results change what is worth building"
+  },
+  {
+   "from": "prototype-scope-definer",
+   "to": "technical-design-bridge",
+   "why": "The prototype has build requirements"
+  },
+  {
+   "from": "playtest-protocol-designer",
+   "to": "design-coherence-engine",
+   "why": "Findings can trigger re-evaluation"
+  },
+  {
+   "from": "playtest-protocol-designer",
+   "to": "player-experience-modeler",
+   "why": "Shows whether the intended experience landed"
+  },
+  {
+   "from": "playtest-protocol-designer",
+   "to": "core-loop-designer",
+   "why": "Shows whether the loop holds attention"
+  },
+  {
+   "from": "playtest-protocol-designer",
+   "to": "game-balance-analyst",
+   "why": "Real results replace simulated assumptions"
+  },
+  {
+   "from": "playtest-protocol-designer",
+   "to": "telemetry-designer",
+   "why": "Open questions become metrics at scale"
+  },
+  {
+   "from": "design-iteration-tracker",
+   "to": "design-coherence-engine",
+   "why": "Repeated changes reveal a deeper problem"
+  },
+  {
+   "from": "design-iteration-tracker",
+   "to": "gdd-author",
+   "why": "The GDD must match the latest decisions"
+  },
+  {
+   "from": "ui-ux-systems-designer",
+   "to": "prototype-scope-definer",
+   "why": "The test needs enough interface to be readable"
+  },
+  {
+   "from": "ui-ux-systems-designer",
+   "to": "player-wellbeing-auditor",
+   "why": "Purchase flows and accessibility are audited here"
+  },
+  {
+   "from": "ui-ux-systems-designer",
+   "to": "technical-design-bridge",
+   "why": "The interface has implementation needs"
+  },
+  {
+   "from": "telemetry-designer",
+   "to": "game-balance-analyst",
+   "why": "Pick and win rates from real play"
+  },
+  {
+   "from": "telemetry-designer",
+   "to": "economy-progression-designer",
+   "why": "Real earning and spending rates"
+  },
+  {
+   "from": "telemetry-designer",
+   "to": "live-ops-planner",
+   "why": "Retention and content use set the cadence"
+  },
+  {
+   "from": "telemetry-designer",
+   "to": "technical-design-bridge",
+   "why": "Events must be implemented"
+  },
+  {
+   "from": "player-wellbeing-auditor",
+   "to": "economy-progression-designer",
+   "why": "Findings can force reward or pricing changes"
+  },
+  {
+   "from": "player-wellbeing-auditor",
+   "to": "live-ops-planner",
+   "why": "Limits pressure and fear-of-missing-out tactics"
+  },
+  {
+   "from": "player-wellbeing-auditor",
+   "to": "scope-feature-prioritizer",
+   "why": "Blocking findings become must-fix work"
+  },
+  {
+   "from": "gdd-author",
+   "to": "scope-feature-prioritizer",
+   "why": "The GDD lists what is proposed"
+  },
+  {
+   "from": "gdd-author",
+   "to": "technical-design-bridge",
+   "why": "The GDD is the engineering reference"
+  },
+  {
+   "from": "scope-feature-prioritizer",
+   "to": "prototype-scope-definer",
+   "why": "Risk order decides what to test first"
+  },
+  {
+   "from": "technical-design-bridge",
+   "to": "scope-feature-prioritizer",
+   "why": "Feasibility informs priority"
+  },
+  {
+   "from": "live-ops-planner",
+   "to": "telemetry-designer",
+   "why": "Each event needs a success measure"
+  },
+  {
+   "from": "live-ops-planner",
+   "to": "scope-feature-prioritizer",
+   "why": "Ongoing content is a permanent cost"
+  }
+ ],
+ "kits": {
+  "jam-48h": {
+   "title": "48-hour game jam",
+   "skills": [
+    "game-vision-architect",
+    "design-pillars-architect",
+    "core-loop-designer",
+    "prototype-scope-definer"
+   ]
+  },
+  "jam-week": {
+   "title": "One-week game jam",
+   "skills": [
+    "game-vision-architect",
+    "design-pillars-architect",
+    "core-loop-designer",
+    "rules-formalizer",
+    "game-balance-analyst",
+    "prototype-scope-definer",
+    "playtest-protocol-designer"
+   ]
+  },
+  "action-prototype": {
+   "title": "Real-time action prototype",
+   "skills": [
+    "game-vision-architect",
+    "design-pillars-architect",
+    "aesthetic-direction-framework",
+    "player-experience-modeler",
+    "core-loop-designer",
+    "game-feel-tuner",
+    "prototype-scope-definer",
+    "playtest-protocol-designer",
+    "design-iteration-tracker"
+   ]
+  },
+  "indie-prototype": {
+   "title": "Indie prototype",
+   "skills": [
+    "game-vision-architect",
+    "design-pillars-architect",
+    "aesthetic-direction-framework",
+    "player-experience-modeler",
+    "core-loop-designer",
+    "rules-formalizer",
+    "economy-progression-designer",
+    "game-balance-analyst",
+    "prototype-scope-definer",
+    "playtest-protocol-designer",
+    "design-iteration-tracker"
+   ]
+  },
+  "publisher-pitch": {
+   "title": "Indie with a publisher pitch",
+   "skills": [
+    "game-vision-architect",
+    "design-pillars-architect",
+    "aesthetic-direction-framework",
+    "player-experience-modeler",
+    "high-concept-pitch-writer",
+    "game-market-analyst",
+    "core-loop-designer",
+    "prototype-scope-definer",
+    "playtest-protocol-designer",
+    "scope-feature-prioritizer",
+    "design-iteration-tracker"
+   ]
+  },
+  "tabletop": {
+   "title": "Tabletop prototype",
+   "skills": [
+    "game-vision-architect",
+    "design-pillars-architect",
+    "aesthetic-direction-framework",
+    "player-experience-modeler",
+    "core-loop-designer",
+    "rules-formalizer",
+    "economy-progression-designer",
+    "multiplayer-social-designer",
+    "game-balance-analyst",
+    "ui-ux-systems-designer",
+    "prototype-scope-definer",
+    "playtest-protocol-designer",
+    "design-iteration-tracker"
+   ]
+  },
+  "crowdfunded-tabletop": {
+   "title": "Crowdfunded tabletop",
+   "skills": [
+    "game-vision-architect",
+    "design-pillars-architect",
+    "aesthetic-direction-framework",
+    "player-experience-modeler",
+    "high-concept-pitch-writer",
+    "game-market-analyst",
+    "core-loop-designer",
+    "rules-formalizer",
+    "economy-progression-designer",
+    "multiplayer-social-designer",
+    "game-balance-analyst",
+    "ui-ux-systems-designer",
+    "prototype-scope-definer",
+    "playtest-protocol-designer",
+    "design-iteration-tracker",
+    "scope-feature-prioritizer",
+    "technical-design-bridge"
+   ]
+  },
+  "multiplayer": {
+   "title": "Online multiplayer",
+   "skills": [
+    "game-vision-architect",
+    "design-pillars-architect",
+    "aesthetic-direction-framework",
+    "player-experience-modeler",
+    "core-loop-designer",
+    "rules-formalizer",
+    "systems-interaction-mapper",
+    "multiplayer-social-designer",
+    "economy-progression-designer",
+    "game-balance-analyst",
+    "prototype-scope-definer",
+    "playtest-protocol-designer",
+    "design-iteration-tracker",
+    "ui-ux-systems-designer",
+    "telemetry-designer",
+    "player-wellbeing-auditor",
+    "scope-feature-prioritizer",
+    "technical-design-bridge"
+   ]
+  },
+  "live-service": {
+   "title": "Free-to-play or live service",
+   "skills": [
+    "game-vision-architect",
+    "design-pillars-architect",
+    "aesthetic-direction-framework",
+    "player-experience-modeler",
+    "game-market-analyst",
+    "core-loop-designer",
+    "rules-formalizer",
+    "systems-interaction-mapper",
+    "economy-progression-designer",
+    "game-balance-analyst",
+    "prototype-scope-definer",
+    "playtest-protocol-designer",
+    "design-iteration-tracker",
+    "ui-ux-systems-designer",
+    "telemetry-designer",
+    "player-wellbeing-auditor",
+    "scope-feature-prioritizer",
+    "technical-design-bridge",
+    "live-ops-planner"
+   ]
+  },
+  "full": {
+   "title": "Full production",
+   "skills": [
+    "game-vision-architect",
+    "design-pillars-architect",
+    "aesthetic-direction-framework",
+    "player-experience-modeler",
+    "high-concept-pitch-writer",
+    "game-market-analyst",
+    "core-loop-designer",
+    "rules-formalizer",
+    "systems-interaction-mapper",
+    "economy-progression-designer",
+    "multiplayer-social-designer",
+    "game-balance-analyst",
+    "game-feel-tuner",
+    "narrative-systems-designer",
+    "level-encounter-planner",
+    "world-logic-checker",
+    "prototype-scope-definer",
+    "playtest-protocol-designer",
+    "design-iteration-tracker",
+    "ui-ux-systems-designer",
+    "telemetry-designer",
+    "player-wellbeing-auditor",
+    "gdd-author",
+    "scope-feature-prioritizer",
+    "technical-design-bridge",
+    "live-ops-planner"
+   ]
+  }
+ }
+}
