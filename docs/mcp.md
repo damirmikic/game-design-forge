@@ -51,6 +51,8 @@ game-design-forge-mcp --http --host 0.0.0.0 --port 8000
 
 Then add `https://your-address/mcp` to Claude as a custom connector.
 
+Free Render services sleep when idle. If Claude says it can't connect, open `https://your-address/health` in a browser, wait until it shows `ok`, and try again.
+
 The hosted server has no login. It stores nothing and cannot open anyone's files, but anyone with the address can use its computing time. Each calculation is stopped after 45 seconds and four run at once. For that reason `--project` is refused with `--http`.
 
 ## Tools

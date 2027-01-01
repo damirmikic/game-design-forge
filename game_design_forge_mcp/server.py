@@ -357,7 +357,14 @@ def http_app(mcp, host):
     @mcp.custom_route("/health", methods=["GET"])
     async def health(_):
         return PlainTextResponse("ok")
-    return mcp.streamable_http_app(stateless_http=True, json_response=True, host=host, max_request_body_size=1_000_000)
+    app = mcp.streamable_http_app(stateless_http=True, json_response=True, host=host, max_request_body_size=1_000_000)
+
+    async def any_address(scope, receive, send):
+        # People paste the bare address or add a slash. Answer there too, because clients give up on a 404 or a redirect.
+        if scope["type"] == "http" and scope["path"] in ("/", "/mcp/"):
+            scope = {**scope, "path": "/mcp", "raw_path": b"/mcp"}
+        await app(scope, receive, send)
+    return any_address
 
 
 def main(argv=None):
@@ -374,7 +381,7 @@ def main(argv=None):
     mcp = build(a.project.resolve() if a.project else None)
     if a.http:
         import uvicorn
-        uvicorn.run(http_app(mcp, a.host), host=a.host, port=a.port, log_level="warning")
+        uvicorn.run(http_app(mcp, a.host), host=a.host, port=a.port)  # logs each request, to see why a client fails
     else:
         mcp.run()
 

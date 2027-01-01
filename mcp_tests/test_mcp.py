@@ -145,9 +145,10 @@ class Transports(unittest.IsolatedAsyncioTestCase):
                     self.assertEqual(opener.open(f"http://127.0.0.1:{port}/health").read(), b"ok"); break
                 except OSError:
                     time.sleep(.1)
-            async with Client(f"http://127.0.0.1:{port}/mcp") as c:
-                self.assertEqual(len((await c.list_tools()).tools), 12)
-                self.assertIn("51.0%", (await call(c, "dice_odds", expression="2d20kh1", target=15))[1])
+            for path in ("/mcp", "/mcp/", "/", ""):
+                async with Client(f"http://127.0.0.1:{port}{path}") as c:
+                    self.assertEqual(len((await c.list_tools()).tools), 12, path)
+                    self.assertIn("51.0%", (await call(c, "dice_odds", expression="2d20kh1", target=15))[1])
         finally:
             proc.terminate(); proc.wait(10)
 
